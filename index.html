@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 MCP GovDocs - Intelligent Document Management</title>
+
+    <!-- Meta Tags -->
+    <meta name="description" content="Professional AI-powered government document management and research platform">
+    <meta name="keywords" content="AI, documents, government, research, intelligent, search, vector, processing">
+    <meta name="author" content="MCP GovDocs Team">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231e3a8a' d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14,2 14,8 20,8'/%3E%3Cpath fill='%23059669' d='M9 15l2 2 4-4'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>MCP GovDocs</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#search" class="nav-link" data-section="search">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#documents" class="nav-link" data-section="documents">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </a>
+                <a href="#settings" class="nav-link" data-section="settings">
+                    <i class="fas fa-cogs"></i>
+                    <span>Settings</span>
+                </a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="nav-profile">
+                <div class="user-menu-trigger" id="userMenuTrigger">
+                    <img src="https://via.placeholder.com/32x32/6366f1/ffffff?text=U" alt="User">
+                    <span id="userName">Administrator</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-cog"></i> Preferences
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="section active">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    System Dashboard
+                </h1>
+                <p class="section-subtitle">Welcome to your AI-powered document management platform</p>
+            </div>
+
+            <!-- Overview Cards -->
+            <div class="overview-cards">
+                <div class="card success">
+                    <div class="card-icon">
+                        <i class="fas fa-file-text"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalDocs">0</h3>
+                        <p>Total Documents</p>
+                        <span class="trend up">
+                            <i class="fas fa-arrow-up"></i> +12%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card primary">
+                    <div class="card-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="aiSearches">0</h3>
+                        <p>AI Searches Today</p>
+                        <span class="trend up">
+                            <i class="fas fa-arrow-up"></i> +8%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card info">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="avgResponseTime">0ms</h3>
+                        <p>Avg Response Time</p>
+                        <span class="trend down">
+                            <i class="fas fa-arrow-down"></i> -15%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card warning">
+                    <div class="card-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3><span id="systemHealth">98%</span></h3>
+                        <p>System Health</p>
+                        <span class="status-badge healthy">Healthy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="actions-grid">
+                    <button class="action-card" onclick="navigateToSearch()">
+                        <i class="fas fa-search"></i>
+                        <h3>Search Documents</h3>
+                        <p>Use AI-powered search to find relevant documents</p>
+                    </button>
+                    <button class="action-card" onclick="navigateToUpload()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload Documents</h3>
+                        <p>Automatically process and vectorize new documents</p>
+                    </button>
+                    <button class="action-card" onclick="openAnalytics()">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>View Analytics</h3>
+                        <p>Monitor usage patterns and performance</p>
+                    </button>
+                    <button class="action-card" onclick="openSettings()">
+                        <i class="fas fa-wrench"></i>
+                        <h3>Configure AI</h3>
+                        <p>Set up OpenAI, Ollama, and other AI providers</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <div class="activity-header">
+                    <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                    <button class="refresh-btn" onclick="refreshActivity()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="activity-feed" id="activityFeed">
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Document processed successfully: climate_policy_2024.pdf</p>
+                            <span class="activity-time">2 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon primary">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>AI search completed: "infrastructure investments"</p>
+                            <span class="activity-time">15 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>New user registered: analyst@agency.gov</p>
+                            <span class="activity-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search-section" class="section">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-search"></i>
+                    Intelligent Document Search
+                </h1>
+                <p class="section-subtitle">Use AI to find relevant government documents instantly</p>
+            </div>
+
+            <!-- Search Interface -->
+            <div class="search-container">
+                <form class="search-form" onsubmit="performSearch(event)">
+                    <div class="search-input-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Ask me anything about government documents..."
+                                autocomplete="off"
+                                class="search-input"
+                            />
+                            <button type="submit" class="search-submit">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="search-hint">
+                            Try: "What climate policies do we have?" or "Show me infrastructure bills from 2021"</div>
+                    </div>
+                </form>
+
+                <!-- Search Options -->
+                <div class="search-options">
+                    <div class="option-group">
+                        <label>Search Type:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="searchType" value="hybrid" checked>
+                                <span class="radio-label">
+                                    <i class="fas fa-brain"></i>
+                                    Hybrid (AI + Keywords)
+                                </span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="searchType" value="vector">
+                                <span class="radio-label">
+                                    <i class="fas fa-vector-square"></i>
+                                    Semantic Search
+                                </span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="searchType" value="text">
+                                <span class="radio-label">
+                                    <i class="fas fa-font"></i>
+                                    Text Search
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Date Range:</label>
+                        <div class="date-range">
+                            <input type="date" id="startDate" placeholder="From">
+                            <span>to</span>
+                            <input type="date" id="endDate" placeholder="To">
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Document Type:</label>
+                        <select id="docType">
+                            <option value="">All Types</option>
+                            <option value="policy">Policy Documents</option>
+                            <option value="legislation">Legislation</option>
+                            <option value="analysis">Analysis Reports</option>
+                            <option value="budget">Budget Documents</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div class="search-results" id="searchResults" style="display: none;">
+                    <div class="results-header">
+                        <h2><i class="fas fa-list-alt"></i> Search Results</h2>
+                        <div class="results-info">
+                            <span class="results-count" id="resultsCount">0</span> documents found
+                            <span class="search-time" id="searchTime"></span>
+                        </div>
+                    </div>
+
+                    <div class="results-list" id="resultsList">
+                        <div class="no-results">
+                            <i class="fas fa-search"></i>
+                            <h3>No documents found</h3>
+                            <p>Try adjusting your search terms or filters</p>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination" style="display: none;">
+                        <button class="page-btn" id="prevPage" disabled>
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                        <button class="page-btn" id="nextPage" disabled>
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documents Section -->
+        <section id="documents-section" class="section">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    Document Management
+                </h1>
+                <p class="section-subtitle">Upload, process, and manage your document collection</p>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-area">
+                <div class="upload-zone" id="uploadZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & drop files here</h3>
+                    <p>or <span class="upload-link" onclick="document.getElementById('fileInput').click()">browse files</span></p>
+                    <small>Supports PDF, Word, HTML, and Text files</small>
+                    <input type="file" id="fileInput" multiple style="display: none;" accept=".pdf,.doc,.docx,.html,.txt">
+                </div>
+
+                <!-- Upload Progress -->
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-details">
+                        <h4>Uploading files...</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span id="progressText">0 of 0 files uploaded</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="upload-queue" id="uploadQueue">
+                        <!-- Dynamic upload items will go here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Library -->
+            <div class="document-library">
+                <div class="library-header">
+                    <h2>Document Library</h2>
+                    <div class="library-controls">
+                        <input type="text" id="librarySearch" placeholder="Search documents..." class="library-search">
+                        <select id="libraryFilter">
+                            <option value="all">All Documents</option>
+                            <option value="recent">Recently Added</option>
+                            <option value="processing">Processing</option>
+                            <option value="vectorized">AI Ready</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="document-grid" id="documentGrid">
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="document-info">
+                            <h4>Climate Change Policy Framework</h4>
+                            <p>Environmental policy document, 2024</p>
+                            <small>12 pages • AI processed • Last modified: 2 hours ago</small>
+                        </div>
+                        <div class="document-actions">
+                            <button class="action-btn" title="View document">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn" title="Download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="Similar documents">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <div class="document-info">
+                            <h4>Infrastructure Investment Bill</h4>
+                            <p>Major infrastructure legislation</p>
+                            <small>45 pages • AI processed • Last modified: 1 day ago</small>
+                        </div>
+                        <div class="document-actions">
+                            <button class="action-btn" title="View document">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn" title="Download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="Similar documents">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="section">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-cogs"></i>
+                    System Configuration
+                </h1>
+                <p class="section-subtitle">Configure AI providers, database settings, and system preferences</p>
+            </div>
+
+            <!-- AI Configuration -->
+            <div class="settings-group">
+                <h3 class="settings-title">
+                    <i class="fas fa-brain"></i> AI Provider Settings
+                </h3>
+                <div class="settings-content">
+                    <div class="provider-tabs">
+                        <button class="provider-tab active" data-provider="openai">
+                            <i class="fas fa-robot"></i> OpenAI
+                        </button>
+                        <button class="provider-tab" data-provider="ollama">
+                            <i class="fas fa-server"></i> Ollama
+                        </button>
+                        <button class="provider-tab" data-provider="openrouter">
+                            <i class="fas fa-route"></i> OpenRouter
+                        </button>
+                    </div>
+
+                    <div class="provider-settings" id="openai-settings">
+                        <div class="setting-row">
+                            <label for="openai-api-key">API Key</label>
+                            <input type="password" id="openai-api-key" placeholder="sk-your-openai-key-here">
+                        </div>
+                        <div class="setting-row">
+                            <label for="openai-model">Model</label>
+                            <select id="openai-model">
+                                <option value="gpt-4">GPT-4 (Most intelligent)</option>
+                                <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Faster)</option>
+                                <option value="text-embedding-ada-002">Embeddings Only</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="openai-max-tokens">Max Tokens</label>
+                            <input type="number" id="openai-max-tokens" value="2000" min="100" max="4000">
+                        </div>
+                        <button class="test-connection-btn" onclick="testAIConnection('openai')">
+                            <i class="fas fa-flask"></i> Test Connection
+                        </button>
+                    </div>
+
+                    <div class="provider-settings" id="ollama-settings" style="display: none;">
+                        <div class="setting-row">
+                            <label for="ollama-host">Server URL</label>
+                            <input type="url" id="ollama-host" value="http://localhost:11434" placeholder="http://localhost:11434">
+                        </div>
+                        <div class="setting-row">
+                            <label for="ollama-model">Model</label>
+                            <select id="ollama-model">
+                                <option value="llama2:7b">Llama 2 7B</option>
+                                <option value="llama2:13b">Llama 2 13B</option>
+                                <option value="codellama">CodeLlama</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="ollama-context">Context Window</label>
+                            <input type="number" id="ollama-context" value="2048" min="512" max="4096">
+                        </div>
+                        <button class="test-connection-btn" onclick="testAIConnection('ollama')">
+                            <i class="fas fa-flask"></i> Test Connection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Settings -->
+            <div class="settings-group">
+                <h3 class="settings-title">
+                    <i class="fas fa-database"></i> Database Configuration
+                </h3>
+                <div class="settings-content">
+                    <div class="setting-row">
+                        <label for="db-connection">Connection String</label>
+                        <input type="text" id="db-connection" placeholder="postgresql://user:pass@host:port/db">
+                    </div>
+                    <div class="setting-row">
+                        <label for="db-pool-size">Connection Pool Size</label>
+                        <input type="number" id="db-pool-size" value="10" min="1" max="100">
+                    </div>
+                    <div class="setting-row">
+                        <label for="db-timeout">Query Timeout (ms)</label>
+                        <input type="number" id="db-timeout" value="30000" min="1000" max="120000">
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="db-ssl" checked>
+                        <label for="db-ssl">Enable SSL/TLS encryption</label>
+                    </div>
+                    <button class="test-connection-btn" onclick="testDBConnection()">
+                        <i class="fas fa-flask"></i> Test Connection
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing Settings -->
+            <div class="settings-group">
+                <h3 class="settings-title">
+                    <i class="fas fa-cogs"></i> Document Processing
+                </h3>
+                <div class="settings-content">
+                    <div class="setting-row">
+                        <label for="chunk-size">Chunk Size (words)</label>
+                        <input type="number" id="chunk-size" value="1000" min="100" max="2000">
+                    </div>
+                    <div class="setting-row">
+                        <label for="chunk-overlap">Chunk Overlap (words)</label>
+                        <input type="number" id="chunk-overlap" value="200" min="0" max="500">
+                    </div>
+                    <div class="setting-row">
+                        <label for="batch-size">Embedding Batch Size</label>
+                        <input type="number" id="batch-size" value="50" min="1" max="200">
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="auto-process" checked>
+                        <label for="auto-process">Auto-process uploaded documents</label>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="enable-rag" checked>
+                        <label for="enable-rag">Enable AI-powered search answers</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="btn-secondary" onclick="resetSettings()">
+                    <i class="fas fa-undo"></i> Reset to Defaults
+                </button>
+                <button class="btn-success" onclick="saveSettings()">
+                    <i class="fas fa-save"></i> Save Configuration
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-brain"></i>
+            <h3>Processing with AI...</h3>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Dynamic toasts will be added here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/app.js"></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/search.js"></script>
+    <script src="scripts/upload.js"></script>
+    <script src="scripts/settings.js"></script>
+</body>
+</html>
